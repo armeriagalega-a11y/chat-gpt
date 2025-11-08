@@ -1,0 +1,194 @@
+[
+  {
+    "id": 1,
+    "title": "Rifle Bergara 30-06",
+    "description": "Rifle Bergara 30-06 con mira de batida 1-4×24",
+    "image": "/left.jpeg",
+    "price": "700€",
+    "type": "Rifle"
+  },
+  {
+    "id": 3,
+    "title": "Rifle Browning Win Only",
+    "description": "Rifle Browning cal.270 win only.",
+    "image": "/left.jpeg",
+    "price": "600€",
+    "type": "Rifle"
+  },
+  {
+    "id": 4,
+    "title": "Rifle Sako 30-06",
+    "description": "Rifle Sako 30-06",
+    "image": "/left.jpeg",
+    "price": "600€",
+    "type": "Rifle"
+  }, 
+  {
+    "id": 5,
+    "title": "Rifle de palanca",
+    "description": "Rifle de palanca cal.300 con freno de boca",
+    "image": "/left.jpeg",
+    "price": "800€",
+    "type": "Rifle"
+  },
+  {
+    "id": 6,
+    "title": "Rifle Sabatti Cerrojo",
+    "description": "Rifle Sabatti de cerrojo cal. 7mm rem.mag",
+    "image": "/left.jpeg",
+    "price": "350€",
+    "type": "Rifle"
+  },
+  {
+    "id": 8,
+    "title": "Rifle Sako Cerrojo",
+    "description": "Rifle cerrojo Sako cal 30-06 mira Bushnell 1-9",
+    "image": "/left.jpeg",
+    "price": "700€",
+    "type": "Rifle"
+  },
+  {
+    "id": 9,
+    "title": "Rifle Malincher Cerrojo",
+    "description": "Rifle cerrojo Malincher cal. 8×68",
+    "image": "/left.jpeg",
+    "price": "2200€",
+    "type": "Rifle"
+  }, 
+  {
+    "id": 10,
+    "title": "Rifle Cerrojo Marca Tikka calibre 30-06",
+    "description": "Rifle Cerrojo Marca Tikka calibre 30-06",
+    "image": "/left.jpg",
+    "price": "550€",
+    "type": "Rifle"
+  },
+  {
+    "id": 11,
+    "title": "Rifle Verney Semiautomático",
+    "description": "Rifle semiautomático Verney Carron cal.300",
+    "image": "/left.jpeg",
+    "price": "700€",
+    "type": "Rifle"
+  },
+  {
+    "id": 12,
+    "title": "Rifle Browning BAR II Semiautomático",
+    "description": "Rifle Browning BAR II Semiautomático cal.300",
+    "image": "/left.jpeg",
+    "price": "400€",
+    "type": "Rifle"
+  },
+  {
+    "id": 13,
+    "title": "Rifle F.Llipietta Semiautomático",
+    "description": "Rifle semiautomático F.Llipietta cal. 30-06",
+    "image": "/left.jpeg",
+    "price": "700€",
+    "type": "Rifle"
+  },
+  {
+    "id": 14,
+    "title": "Rifle Lanardini Monotiro",
+    "description": "Rifle monotiro Lanardini Gardone cal.7×65R",
+    "image": "/left.jpeg",
+    "price": "2800€",
+    "type": "Rifle"
+  },
+  {
+    "id": 15,
+    "title": "Rifle Semiautomático Marca Voere calibre 9,3x62",
+    "description": "Rifle Semiautomático Marca Voere calibre 9,3x62",
+    "image": "/left (2).jpg",
+    "price": "500€",
+    "type": "Rifle"
+  },
+  {
+    "id": 16,
+    "title": "Escopeta Fabarm ELOS B2",
+    "description": "Escopeta Fabarm ELOS B2 de cañón 71cm y con 5 polichokes HP - cal.20",
+    "image": "/left.jpeg",
+    "price": "1350€",
+    "type": "Escopeta"
+  },
+  {
+    "id": 18,
+    "title": "Escopeta Beretta Sporting",
+    "description": "Escopeta superpuesta Beretta Sporting cal.12 , cañón de 71cm",
+    "image": "/left.jpeg",
+    "price": "1400€",
+    "type": "Escopeta"
+  },
+  {
+    "id": 20,
+    "title": "Escopeta superpuesta Sarasqueta",
+    "description": "Escopeta superpuesta Sarasqueta de 3 y 1*",
+    "image": "/left (4).jpg",
+    "price": "250€",
+    "type": "Escopeta"
+  },
+  {
+    "id": 21,
+    "title": "Escopeta superpuesta Aya/Aguirre",
+    "description": "Escopeta superpuesta Aya/Aguirre de 2 y 1*",
+    "image": "/left.jpg",
+    "price": "250€",
+    "type": "Escopeta"
+  },
+  {
+    "id": 22,
+    "title": "Escopeta superpuesta tiro plato Miroku",
+    "description": "Escopeta superpuesta tiro plato Miroku de 1 y 3*",
+    "image": "/left.jpg",
+    "price": "400€",
+    "type": "Escopeta"
+  },
+  {
+    "id": 23,
+    "title": "Escopeta superpuesta Benelli 828U calibre 20",
+    "description": "Escopeta superpuesta Benelli 8280 cañón de 67 calibre 20 con boquillas, expulsores y selector de tiro",
+    "image": "/left.jpg",
+    "price": "1850€",
+    "type": "Escopeta"
+  }, 
+  {
+    "id": 24,
+    "title": "Escopeta superpuesta tiro plato Miroku",
+    "description": "Escopeta superpuesta tiro plato Miroku 1 y 3*",
+    "image": "/left.jpg",
+    "price": "500€",
+    "type": "Escopeta"
+  },
+  {
+    "id": 25,
+    "title": "Escopeta Krico calibre 20",
+    "description": "Escopeta Krico calibre 20 con boquillas, expulsores y selector de tiro",
+    "image": "/left.jpg",
+    "price": "500€",
+    "type": "Escopeta"
+  },
+  {
+    "id": 26,
+    "title": "Visor Zasdar 1.5-6x42",
+    "description": "Visor Zasdar 1.5-6x42",
+    "image": "/uno.JPG",
+    "price": "50€",
+    "type": "Varios"
+  },
+  {
+    "id": 27,
+    "title": "Visor NikkoStirling",
+    "description": "Visor NikkoStirling Octa 2-16x50i",
+    "image": "/lefty.jpg",
+    "price": "500€",
+    "type": "Varios"
+  } , 
+  {
+    "id": 28,
+    "title": "Visor Khales Helia C 1.5-6x42",
+    "description": "Visor Khales Helia C 1.5-6x42",
+    "image": "/uno.jpg",
+    "price": "500€",
+    "type": "Varios"
+  }
+]

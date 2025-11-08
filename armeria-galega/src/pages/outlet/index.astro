@@ -1,0 +1,44 @@
+---
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import OutletItems from "@/components/OutletItems.astro";
+import Layout from "@/layouts/Layout.astro";
+
+// Component Imports
+
+const keywords = [
+  "tienda de pesca en Viveiro",
+  "tienda de caza en Viveiro",
+  "pesca y caza Lugo",
+  "artículos de pesca Galicia",
+  "equipamiento de caza Lugo",
+  "accesorios de pesca Viveiro",
+  "tienda de pesca Galicia",
+  "cañas de pescar Viveiro",
+  "carretes de pesca Galicia",
+  "ropa de caza Lugo",
+  "cuchillos de caza Viveiro",
+  "accesorios de pesca marítima Galicia",
+  "material de caza deportiva Lugo",
+  "tienda de pesca deportiva Viveiro",
+  "dónde comprar cañas de pescar en Viveiro",
+  "mejor tienda de caza en Lugo",
+  "accesorios para pesca marítima en Galicia",
+  "venta de munición y armas de caza en Viveiro",
+  "equipamiento completo para pesca en Lugo",
+  "tienda de accesorios de pesca y caza cerca de Viveiro",
+];
+---
+
+<Layout
+  title="Armería Galega | Outlet"
+  description="Tienda de pesca y caza en Viveiro, Lugo. Equipamiento, accesorios y productos de calidad para tus aventuras al aire libre"
+  keywords={keywords}
+  og={{
+    description:
+      "Pesca y caza en Viveiro, Lugo: productos y accesorios de calidad.",
+  }}
+>
+  <Header title="Outlet" />
+  <OutletItems />
+</Layout>

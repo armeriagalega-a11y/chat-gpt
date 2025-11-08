@@ -1,0 +1,45 @@
+---
+import ItemCard, { type StoreItem } from "./ItemCard.astro";
+
+import items from "../data/products.json";
+
+const topSales: Array<StoreItem> = items.slice(0, 5).map((item) => ({
+  price: item.price,
+  alt: item.title,
+  title: item.title,
+  description: item.description,
+  img: `/outlet-products/${item.id}/left.jpeg`,
+}));
+---
+
+<div class="flex flex-col gap-8">
+  <div class="scroller">
+    <div class="scroller__inner">
+      {topSales.map((item) => <ItemCard item={item} />)}
+    </div>
+  </div>
+</div>
+
+<script>
+  const scrollers = document.querySelectorAll(".scroller");
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    addAnimation();
+  }
+
+  function addAnimation() {
+    scrollers.forEach((scroller) => {
+      scroller.setAttribute("data-animated", "true");
+
+      const scrollerInner = scroller.querySelector(".scroller__inner");
+      const scrollerContent = Array.from(scrollerInner!.children);
+
+      scrollerContent.forEach((item) => {
+        const duplicatedItem = item.cloneNode(true) as Element;
+        duplicatedItem.setAttribute("aria-hidden", "true");
+
+        scrollerInner?.appendChild(duplicatedItem);
+      });
+    });
+  }
+</script>

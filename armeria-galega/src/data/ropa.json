@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "title": "Pantalones de caza impermeables",
+    "description": "Pantalones resistentes al agua, perfectos para largas jornadas de caza en montaña.",
+    "price": "89,90 €",
+    "images": ["/ropa-products/1/1.jpg", "/ropa-products/1/2.jpg"]
+  },
+  {
+    "id": 2,
+    "title": "Chaqueta térmica de caza",
+    "description": "Chaqueta con forro polar interior y tejido camuflaje de alta calidad.",
+    "price": "129,00 €",
+    "images": ["/ropa-products/2/1.jpg"]
+  },
+  {
+    "id": 3,
+    "title": "Botas de monte Gore-Tex",
+    "description": "Botas impermeables y transpirables, suela antideslizante.",
+    "price": "149,00 €",
+    "images": ["/ropa-products/3/1.jpg"]
+  }
+]

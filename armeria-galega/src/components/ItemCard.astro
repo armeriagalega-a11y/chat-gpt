@@ -1,0 +1,39 @@
+---
+import { Card, CardContent } from "@/components/ui/card";
+
+export type StoreItem = {
+  price: string;
+  title: string;
+  img: string;
+  alt: string;
+  description: string;
+};
+
+interface Props {
+  item: StoreItem;
+}
+
+const { item } = Astro.props as Props;
+---
+
+<div class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
+  {/* Imagen */}
+  <img
+    src={item.img}
+    alt={item.alt}
+    class="w-full h-48 object-cover transition-transform duration-200 hover:scale-105"
+  />
+
+  {/* Información */}
+  <div class="p-4 flex flex-col flex-1 gap-2">
+    <h3 class="text-lg font-semibold text-[var(--color-secondary)]">
+      {item.title}
+    </h3>
+    <p class="text-sm italic text-[var(--color-secondary)]">
+      {item.description}
+    </p>
+    <p class="mt-2 text-[var(--color-primary)] font-bold">
+      {item.price}
+    </p>
+  </div>
+</div>

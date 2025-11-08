@@ -1,0 +1,10 @@
+---
+// src/components/CategoryCard.astro
+const { title, description, slug } = Astro.props;
+---
+<a class="category-card block" href={`/ropa#ropa-${slug}`} style="text-decoration:none; color:inherit;">
+  <div class="border p-4 rounded-lg hover:shadow-md transition-shadow">
+    <h3 class="text-xl font-semibold mb-1">{title}</h3>
+    <p class="text-sm text-gray-600">{description}</p>
+  </div>
+</a>

@@ -1,0 +1,15 @@
+---
+export type StatsCardItem = {
+  label: string;
+  value: string;
+  subtitle: string;
+};
+
+const { item } = Astro.props as { item: StatsCardItem };
+---
+
+<div class="flex flex-col gap-4 text-[var(--color-primary)]">
+  <span class="text-2xl font-semibold">{item.label}</span>
+  <p class="text-8xl font-bold text-center">{item.value}</p>
+  <p class="text-lg font-bold">{item.subtitle}</p>
+</div>

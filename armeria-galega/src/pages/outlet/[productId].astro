@@ -1,0 +1,107 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import products from "../../data/products.json";
+import OutletItemCarousel from "@/components/OutletItemCarousel";
+import Header from "@/components/Header.astro";
+
+export function getStaticPaths() {
+  return products.map(({ id }) => ({
+    params: {
+      productId: id,
+    },
+  }));
+}
+
+const { productId } = Astro.params;
+
+const product = products.find(({ id }) => id === Number(productId));
+
+if (!product) {
+  Astro.redirect("/outlet");
+}
+
+import fs from "fs";
+import path from "path";
+
+// Ruta absoluta al directorio dentro de /public
+const dirPath = path.resolve("./public/outlet-products", productId.toString());
+
+// Leemos los archivos y filtramos por extensión
+const imageList = fs.existsSync(dirPath)
+  ? fs
+      .readdirSync(dirPath)
+      .filter((f) => /\.(jpe?g|png)$/i.test(f))
+      .map((f) => `/outlet-products/${productId}/${f}`)
+  : [];
+
+const keywords = [
+  "tienda de pesca en Viveiro",
+  "tienda de caza en Viveiro",
+  "pesca y caza Lugo",
+  "artículos de pesca Galicia",
+  "equipamiento de caza Lugo",
+  "accesorios de pesca Viveiro",
+  "tienda de pesca Galicia",
+  "cañas de pescar Viveiro",
+  "carretes de pesca Galicia",
+  "ropa de caza Lugo",
+  "cuchillos de caza Viveiro",
+  "accesorios de pesca marítima Galicia",
+  "material de caza deportiva Lugo",
+  "tienda de pesca deportiva Viveiro",
+  "dónde comprar cañas de pescar en Viveiro",
+  "mejor tienda de caza en Lugo",
+  "accesorios para pesca marítima en Galicia",
+  "venta de munición y armas de caza en Viveiro",
+  "equipamiento completo para pesca en Lugo",
+  "tienda de accesorios de pesca y caza cerca de Viveiro",
+  product!.title,
+  product!.description,
+];
+---
+
+<Layout
+  title="Armería Galega | Outlet"
+  description="Tienda de pesca y caza en Viveiro, Lugo. Equipamiento, accesorios y productos de calidad para tus aventuras al aire libre"
+  keywords={keywords}
+  og={{
+    description:
+      "Pesca y caza en Viveiro, Lugo: productos y accesorios de calidad.",
+  }}
+>
+  <Header title="Outlet" />
+  <div class="section-wrapper flex flex-col gap-6">
+    <!-- Back button -->
+    <a
+      href="/outlet"
+      class="flex items-center gap-2 text-[var(--color-primary)] hover:underline"
+    >
+      <span class="text-lg">←</span>
+      <span>Volver</span>
+    </a>
+
+    <!-- Main layout -->
+    <div
+      class="grid grid-cols-1 grid-rows-2 md:grid-cols-[65%_30%] md:grid-rows-1 gap-6"
+    >
+      <OutletItemCarousel id={productId} images={imageList} client:load />
+
+      <!-- Product details -->
+      <div class="flex flex-col gap-4">
+        <h1
+          class="text-3xl font-bold text-[var(--color-secondary)] leading-tight"
+        >
+          {product?.title}
+        </h1>
+
+        <p class="text-gray-600 text-base leading-relaxed">
+          {product?.description}
+        </p>
+
+        <p class="text-2xl font-semibold text-[var(--color-primary)] mt-4">
+          {product?.price}
+        </p>
+      </div>
+    </div>
+  </div>
+</Layout>

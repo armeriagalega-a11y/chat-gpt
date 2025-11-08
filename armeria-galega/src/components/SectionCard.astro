@@ -1,0 +1,77 @@
+---
+type SectionType = "hunt" | "fishing" | "nature" | "lures" | "rods" | "shotgun";
+
+export type SectionItem = {
+  title: string;
+  labelPosition: "left" | "right";
+  section: SectionType;
+};
+
+const { title, labelPosition, section } = Astro.props as SectionItem;
+
+// 🖼️ Asignar imagen de fondo según la sección
+const cardBg = (type: SectionType) => {
+  const huntBg = "bg-[url(/sections/equipment.webp)]";   // Equipamiento / Caza
+  const fishingBg = "bg-[url(/sections/fishing.webp)]";  // Pesca
+  const hikingBg = "bg-[url(/sections/hiking.webp)]";    // Naturaleza
+  const luresBg = "bg-[url(/sections/lures.webp)]";      // Señuelos
+  const rodsBg = "bg-[url(/sections/fishingRod.webp)]";  // 🎣 Cañas
+  const shotgunBg = "bg-[url(/sections/shotgun.webp)]";  // 🔫 Armamento
+
+  switch (type) {
+    case "hunt":
+      return huntBg;
+    case "fishing":
+      return fishingBg;
+    case "nature":
+      return hikingBg;
+    case "lures":
+      return luresBg;
+    case "rods":
+      return rodsBg;
+    case "shotgun":
+      return shotgunBg;
+    default:
+      return huntBg;
+  }
+};
+
+// ✅ Ahora “Armamento y munición” y “Equipamiento” serán clicables
+let href: string | null = null;
+
+if (section === "shotgun") {
+  href = "/outlet#outlet-armamento";
+} else if (section === "hunt") {
+  href = "/outlet#outlet-otros";
+}
+---
+
+{href ? (
+  <a href={href} class="block no-underline">
+    <div class="relative w-full h-[50vh] overflow-hidden rounded-lg cursor-pointer">
+      <div
+        class={`w-full h-full ${cardBg(section)} bg-center bg-no-repeat bg-cover transition-transform duration-300 ease-in hover:scale-110`}
+        aria-hidden="true"
+      ></div>
+
+      <div
+        class={`absolute bottom-0 ${labelPosition === "left" ? "left-0" : "right-0"} w-full bg-gray-800/30 text-white px-10 py-4 text-2xl font-bold`}
+      >
+        {title}
+      </div>
+    </div>
+  </a>
+) : (
+  <div class="relative w-full h-[50vh] overflow-hidden rounded-lg">
+    <div
+      class={`w-full h-full ${cardBg(section)} bg-center bg-no-repeat bg-cover transition-transform duration-300 ease-in hover:scale-110`}
+      aria-hidden="true"
+    ></div>
+
+    <div
+      class={`absolute bottom-0 ${labelPosition === "left" ? "left-0" : "right-0"} w-full bg-gray-800/30 text-white px-10 py-4 text-2xl font-bold`}
+    >
+      {title}
+    </div>
+  </div>
+)}

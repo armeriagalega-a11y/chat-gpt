@@ -1,0 +1,79 @@
+---
+// src/pages/ropa/index.astro
+import fs from "fs";
+import path from "path";
+import CategoryGrid from "../../components/CategoryGrid.astro";
+
+const dataPath = path.resolve(Astro.root, "src/data/ropa.json");
+const dataRaw = fs.readFileSync(dataPath, "utf8");
+const data = JSON.parse(dataRaw);
+const categories = data.categories || [];
+const products = data.products || [];
+const featured = products.slice(0, 6);
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ropa — Armería Galega</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+  </head>
+  <body class="bg-white text-black">
+    <main class="max-w-6xl mx-auto p-6">
+      <header class="mb-8">
+        <h1 class="text-4xl md:text-6xl font-bold text-[var(--color-primary)]">Ropa</h1>
+        <p class="text-lg text-gray-700 mt-2">Ropa y complementos para caza: resistencia, camuflaje y confort.</p>
+      </header>
+
+      <section aria-labelledby="subcats">
+        <h2 id="subcats" class="text-2xl font-semibold text-[var(--color-secondary)] mb-4">Subcategorías</h2>
+        <CategoryGrid categories={categories} />
+      </section>
+
+      <section aria-labelledby="destacados" class="mt-12">
+        <h2 id="destacados" class="text-2xl font-semibold text-[var(--color-secondary)] mb-4">Productos destacados</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          {featured.map(p => (
+            <article class="border rounded-lg overflow-hidden">
+              <a href={`/ropa/${p.category}/${p.slug}`} class="block no-underline text-inherit">
+                <img src={p.image} alt={p.title} class="w-full h-44 object-cover" />
+                <div class="p-3">
+                  <h3 class="font-semibold">{p.title}</h3>
+                  <div class="font-semibold mt-2">{p.price} €</div>
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- Anclas por categoría: cada sección tiene ID que apuntan desde el menú -->
+      <section class="mt-12">
+        {categories.map(cat => (
+          <div id={`ropa-${cat.slug}`} class="mt-12" key={cat.slug}>
+            <h3 class="text-xl font-bold text-[var(--color-primary)] mb-2">{cat.title}</h3>
+            <p class="text-gray-600 mb-4">{cat.description}</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              {products.filter(p => p.category === cat.slug).length === 0 ? (
+                <div class="text-gray-500">No hay productos en esta categoría todavía.</div>
+              ) : (
+                products.filter(p => p.category === cat.slug).map(p => (
+                  <article class="border rounded-lg overflow-hidden" key={p.id}>
+                    <a href={`/ropa/${p.category}/${p.slug}`} class="block no-underline text-inherit">
+                      <img src={p.image} alt={p.title} class="w-full h-44 object-cover" />
+                      <div class="p-3">
+                        <h4 class="font-semibold">{p.title}</h4>
+                        <div class="mt-1 font-semibold">{p.price} €</div>
+                      </div>
+                    </a>
+                  </article>
+                ))
+              )}
+            </div>
+          </div>
+        ))}
+      </section>
+    </main>
+  </body>
+</html>

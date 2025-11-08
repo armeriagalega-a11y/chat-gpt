@@ -1,0 +1,84 @@
+---
+// arriba del fichero deberías tener: import items from "../data/products.json";
+import items from "../data/products.json";
+
+const categories = {
+  Rifles: items.filter(({ type }) => type === "Rifle"),
+  Escopetas: items.filter(({ type }) => type === "Escopeta"),
+  Pistolas: items.filter(({ type }) => type === "Pistola"),
+  Otros: items.filter(({ type }) => type === "Varios"),
+};
+
+// helper: slugify simple
+const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "") // quita acentos
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+---
+<section class="section-wrapper px-4 py-8 max-w-7xl mx-auto">
+  {
+    Object.entries(categories).map(([categoryName, products]) => {
+      const anchorId = `outlet-${slugify(categoryName)}`; // ejemplo: outlet-rifles
+      return (
+        <div class="mb-12" key={categoryName}>
+          {/* Category title con id para ancla */}
+          <h2 id={anchorId} class="text-2xl font-bold text-[var(--color-primary)] mb-6 border-b pb-2">
+            {categoryName}
+          </h2>
+
+          {/* Product grid */}
+          {products.length === 0 ? (
+            <p class="text-gray-500 italic text-center py-8">
+              No hay productos disponibles en esta categoría.
+            </p>
+          ) : (
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+              {products.map((item) => (
+                <div
+                  data-id={item.id.toString()}
+                  class="product cursor-pointer bg-white rounded-lg shadow-md overflow-hidden flex flex-col"
+                >
+                  <div class="w-full aspect-[4/3] overflow-hidden">
+                    <img
+                      src={`/outlet-products/${item.id}/${item.image}`}
+                      alt={item.title}
+                      class="w-full h-full object-cover transition-transform duration-200 hover:scale-105"
+                    />
+                  </div>
+
+                  <div class="p-4 flex flex-col flex-1 justify-between gap-2">
+                    <h3 class="text-lg font-semibold text-[var(--color-secondary)]">
+                      {item.title}
+                    </h3>
+                    <p class="text-sm italic text-[var(--color-secondary)]">
+                      {item.description}
+                    </p>
+                    <p class="mt-2 text-[var(--color-primary)] font-bold">
+                      {item.price}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    })
+  }
+</section>
+
+<script>
+  const cards = document.querySelectorAll(".product");
+
+  cards.forEach((card) => {
+    const el = card as HTMLElement;
+    const id = el.dataset.id;
+    el.addEventListener("click", () => {
+      window.location.href = `/outlet/${id}`;
+    });
+  });
+</script>
+

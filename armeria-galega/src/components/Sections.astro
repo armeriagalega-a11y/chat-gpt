@@ -1,0 +1,96 @@
+---
+import SectionCard, { type SectionItem } from "./SectionCard.astro";
+
+const sections: Array<SectionItem> = [
+  {
+    title: "Armamento y munición",
+    labelPosition: "left",
+    section: "shotgun",
+  },
+  {
+    title: "Equipamiento",
+    labelPosition: "left",
+    section: "hunt",
+  },
+  {
+    title: "Cañas",
+    labelPosition: "left",
+    section: "rods",
+  },
+  {
+    title: "Carretes",
+    labelPosition: "left",
+    section: "fishing",
+  },
+  {
+    title: "Accesorios",
+    labelPosition: "left",
+    section: "lures",
+  },
+  {
+    title: "Ropa, deporte y naturaleza",
+    labelPosition: "left",
+    section: "nature",
+  },
+];
+---
+
+<section class="section-wrapper" id="sections">
+  <div class="flex flex-col gap-16">
+    <h2
+      class="text-6xl text-[var(--color-primary)] font-(family-name:--font-title) font-bold text-center"
+    >
+      Explora la tienda
+    </h2>
+    <h3
+      class="text-2xl text-[var(--color-secondary)] font-(family-name:--font-text) font-bold text-center"
+    >
+      Conoce cada rincón de Armería Galega. Equipamiento, ropa y accesorios que
+      cumplen con el ritmo de tu aventura
+    </h3>
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div class="shadow rounded md:col-span-3 md:col-start-1 md:col-end-3">
+        <SectionCard
+          title={sections[0].title}
+          labelPosition={sections[0].labelPosition}
+          section={sections[0].section}
+        />
+      </div>
+      <div class="shadow rounded">
+        <SectionCard
+          title={sections[1].title}
+          labelPosition={sections[1].labelPosition}
+          section={sections[1].section}
+        />
+      </div>
+      <div class="shadow rounded">
+        <SectionCard
+          title={sections[2].title}
+          labelPosition={sections[2].labelPosition}
+          section={sections[2].section}
+        />
+      </div>
+      <div class="bg-white shadow rounded">
+        <SectionCard
+          title={sections[3].title}
+          labelPosition={sections[3].labelPosition}
+          section={sections[3].section}
+        />
+      </div>
+      <div class="shadow rounded">
+        <SectionCard
+          title={sections[4].title}
+          labelPosition={sections[4].labelPosition}
+          section={sections[4].section}
+        />
+      </div>
+      <div class="shadow rounded md:col-span-3 md:col-start-1 md:col-end-4">
+        <SectionCard
+          title={sections[5].title}
+          labelPosition={sections[5].labelPosition}
+          section={sections[5].section}
+        />
+      </div>
+    </div>
+  </div>
+</section>

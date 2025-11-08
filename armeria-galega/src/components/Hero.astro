@@ -1,0 +1,31 @@
+---
+import Button from "./Button.astro";
+---
+
+<main
+  class="relative h-[100svh] w-full flex flex-col justify-center items-center gap-14 overflow-hidden"
+>
+  <video
+    autoplay
+    muted
+    loop
+    playsinline
+    class="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto -translate-x-1/2 -translate-y-1/2 object-cover z-[-1]"
+  >
+    <source src="/hero.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+  <div class="flex flex-col gap-2 justify-center items-center">
+    <h1
+      class="font-(family-name:--font-title) text-4xl font-bold text-[var(--color-primary)] uppercase text-center md:text-8xl"
+    >
+      Armería Galega
+    </h1>
+    <h2
+      class="font-(family-name:--font-text) text-2xl font-medium text-white text-center md:text-4xl"
+    >
+      Caza. Pesca. Naturaleza. Donde la experiencia se forja en terreno real.
+    </h2>
+  </div>
+  <Button href="#outlet">Explorar</Button>
+</main>

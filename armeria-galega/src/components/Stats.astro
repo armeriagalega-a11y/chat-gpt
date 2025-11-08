@@ -1,0 +1,29 @@
+---
+import StatsCard, { type StatsCardItem } from "./StatsCard.astro";
+
+const stats: Array<StatsCardItem> = [
+  {
+    label: "Desde",
+    value: "1993",
+    subtitle: "A vuestro servicio.",
+  },
+  {
+    label: "Clientes",
+    value: "+300",
+    subtitle: "Que siguen apostando por nosotros.",
+  },
+  {
+    label: "Marcas",
+    value: "102",
+    subtitle: "Y creciendo para vuestra confianza.",
+  },
+];
+---
+
+<section class="bg-[var(--color-secondary)]">
+  <div
+    class="section-wrapper grid grid-rows-3 lg:grid-rows-1 lg:grid-cols-3 gap-12"
+  >
+    {stats.map((item) => <StatsCard item={item} />)}
+  </div>
+</section>
